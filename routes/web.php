@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\StripePanelController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -15,4 +16,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+Route::get('/panel', [StripePanelController::class, 'show']);
+Route::get('/oauth/callback', [StripePanelController::class, 'handleCallback']);
+Route::get('/pipedrive/success', function () {
+    return view('pipedrive-success');
 });
